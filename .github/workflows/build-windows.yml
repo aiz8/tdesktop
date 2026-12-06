@@ -22,24 +22,31 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Locate Visual Studio
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS_PATH=%%i"
+          echo VS_PATH=%VS_PATH%>> %GITHUB_ENV%
+          echo Using Visual Studio at %VS_PATH%
+
       - name: Prepare third-party libraries
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
           cd Telegram\build\prepare
-          win.bat
+          python prepare.py win
 
       - name: Configure (x64, no LTO)
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
           cd Telegram
           configure.bat x64 -D DESKTOP_APP_ENABLE_LTO=OFF -D TDESKTOP_API_ID=17349 -D TDESKTOP_API_HASH=0123456789abcdef0123456789abcdef
 
       - name: Build Telegram Release
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
           cmake --build out --config Release --parallel
 
       - name: Upload artifact

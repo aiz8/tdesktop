@@ -29,12 +29,12 @@ struct BuiltInDc {
 };
 
 const BuiltInDc kBuiltInDcs[] = {
-	{ 1, "149.154.175.50" , 443 },
-	{ 2, "149.154.167.51" , 443 },
-	{ 2, "95.161.76.100"  , 443 },
-	{ 3, "149.154.175.100", 443 },
-	{ 4, "149.154.167.91" , 443 },
-	{ 5, "149.154.171.5"  , 443 },
+	{ 1, "127.0.0.1", 8012 },
+	{ 1, "127.0.0.1", 8012 },
+	{ 1, "127.0.0.1", 8012 },
+	{ 1, "127.0.0.1", 8012 },
+	{ 1, "127.0.0.1", 8012 },
+	{ 1, "127.0.0.1", 8012 },
 };
 
 const BuiltInDc kBuiltInDcsIPv6[] = {
@@ -46,9 +46,9 @@ const BuiltInDc kBuiltInDcsIPv6[] = {
 };
 
 const BuiltInDc kBuiltInDcsTest[] = {
-	{ 1, "149.154.175.10" , 443 },
-	{ 2, "149.154.167.40" , 443 },
-	{ 3, "149.154.175.117", 443 }
+	{ 1, "127.0.0.1", 8012 },
+	{ 1, "127.0.0.1", 8012 },
+	{ 1, "127.0.0.1", 8012 }
 };
 
 const BuiltInDc kBuiltInDcsIPv6Test[] = {
@@ -69,12 +69,12 @@ j4WcDuXc2CTHgH8gFTNhp/Y8/SpDOhvn9QIDAQAB\n\
 
 const char *kPublicRSAKeys[] = { "\
 -----BEGIN RSA PUBLIC KEY-----\n\
-MIIBCgKCAQEA6LszBcC1LGzyr992NzE0ieY+BSaOW622Aa9Bd4ZHLl+TuFQ4lo4g\n\
-5nKaMBwK/BIb9xUfg0Q29/2mgIR6Zr9krM7HjuIcCzFvDtr+L0GQjae9H0pRB2OO\n\
-62cECs5HKhT5DZ98K33vmWiLowc621dQuwKWSQKjWf50XYFw42h21P2KXUGyp2y/\n\
-+aEyZ+uVgLLQbRA1dEjSDZ2iGRy12Mk5gpYc397aYp438fsJoHIgJ2lgMv5h7WY9\n\
-t6N/byY9Nw9p21Og3AoXSL2q/2IJ1WRUhebgAdGVMlV1fkuOQoEzR7EdpqtQD9Cs\n\
-5+bfo3Nhmcyvk5ftB0WkJ9z6bNZ7yxrP8wIDAQAB\n\
+MIIBCgKCAQEAstzeNFK8zTYzORvPYiC1f1ddpj8oY2R//XXX/uvJvWsLVBXY1SW5\n\
+kmTfddnISATXIfFC4eBxCjIIEg46efNX+7SP4Zh4Q3iOplJ/QCNnPiW3kRIoxMQV\n\
+5+7U9B4ydC3JGcoJgYat/3E8F5AkvSyVlDGye5HCNCqkZPYX6F/YuKXihoQDwSp3\n\
+wSXJ21YLdZ7ROXdmIJBqYy2+4i4EIMoifml5d/GEOdZgzG0D4U4T+f63NzTKxQLn\n\
+Kkh9n8vJALJimDbWbJFoz/vhTXJxLgHIMoYnbTXu/9qTZTNNoHOzPLA+t+dKOpw2\n\
+tWgxVkghc6DP387WUjXe78xnBGB0WgKX/QIDAQAB\n\
 -----END RSA PUBLIC KEY-----" };
 
 } // namespace

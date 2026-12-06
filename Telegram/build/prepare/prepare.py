@@ -281,7 +281,10 @@ stages = []
 
 def removeDir(folder):
     if win:
-        return 'if exist ' + folder + ' rmdir /Q /S ' + folder + '\nif exist ' + folder + ' exit /b 1'
+        cmd = "powershell -Command \"Remove-Item -LiteralPath '" + folder + "' -Recurse -Force\""
+        return ("if exist " + folder + " " + cmd
+                + "\nif exist " + folder + " powershell -Command \"Start-Sleep -Seconds 5; Remove-Item -LiteralPath '" + folder + "' -Recurse -Force\""
+                + "\nif exist " + folder + " exit /b 1")
     return 'rm -rf ' + folder
 
 def setVar(key, multilineValue):

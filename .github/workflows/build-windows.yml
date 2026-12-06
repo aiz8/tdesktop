@@ -1,0 +1,52 @@
+name: Build Windows (win64)
+
+on:
+  push:
+    branches: [windows-build]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: windows-build
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Prepare third-party libraries
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          cd Telegram\build\prepare
+          win.bat
+
+      - name: Configure (x64, no LTO)
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          cd Telegram
+          configure.bat x64 -D DESKTOP_APP_ENABLE_LTO=OFF -D TDESKTOP_API_ID=17349 -D TDESKTOP_API_HASH=0123456789abcdef0123456789abcdef
+
+      - name: Build Telegram Release
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          cmake --build out --config Release --parallel
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Telegram-win64
+          path: |
+            out/Release/Telegram.exe
+            out/Release/Updater.exe
+          if-no-files-found: error

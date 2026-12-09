@@ -867,9 +867,8 @@ depends:patches/dav1d.patch
     git clone -b 1.5.4 https://code.videolan.org/videolan/dav1d.git
     cd dav1d
     git apply ../patches/dav1d.patch
-    powershell -Command "$f='include\compat\msvc\stdatomic.h'; if (-not (Test-Path $f)) { exit 1 }; (Get-Content $f).Replace('#if defined(__clang__) && __has_include_next(<stdatomic.h>)', '#if 0 /* tserver: MSVC lacks __has_include_next */') | Set-Content $f"
     if errorlevel 1 exit /b 1
-    findstr /C:"#if 0" include\compat\msvc\stdatomic.h
+    powershell -Command "Write-Host PATCH-START; $f='include\compat\msvc\stdatomic.h'; if (-not (Test-Path $f)) { Write-Host FILE-MISSING; exit 1 }; $c=(Get-Content $f -Raw); $n=$c.Replace('#if defined(__clang__) && __has_include_next(<stdatomic.h>)', '#if 0'); if ($c -eq $n) { Write-Host REPLACE-NO-MATCH; exit 1 }; Set-Content -Path $f -Value $n -NoNewline -Encoding ascii; Write-Host PATCH-OK"
     if errorlevel 1 exit /b 1
 win32:
     SET "TARGET=x86"

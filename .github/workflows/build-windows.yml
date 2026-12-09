@@ -34,14 +34,14 @@ jobs:
         run: |
           call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
           cd Telegram\build\prepare
-          python prepare.py win
+          python prepare.py
 
       - name: Configure (x64, no LTO)
         shell: cmd
         run: |
           call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
           cd Telegram
-          configure.bat x64 -D DESKTOP_APP_ENABLE_LTO=OFF -D TDESKTOP_API_ID=17349 -D TDESKTOP_API_HASH=0123456789abcdef0123456789abcdef
+          configure.bat x64 -D DESKTOP_APP_ENABLE_LTO=OFF -D TDESKTOP_API_ID=17349 -D TDESKTOP_API_HASH=344583e45741c457fe1862106095a5eb
 
       - name: Build Telegram Release
         shell: cmd

@@ -868,7 +868,8 @@ depends:patches/dav1d.patch
     cd dav1d
     git apply ../patches/dav1d.patch
     if errorlevel 1 exit /b 1
-    powershell -Command "Write-Host PATCH-START; $f='include\compat\msvc\stdatomic.h'; if (-not (Test-Path $f)) { Write-Host FILE-MISSING; exit 1 }; $c=(Get-Content $f -Raw); $n=$c.Replace('#if defined(__clang__) && __has_include_next(<stdatomic.h>)', '#if 0'); if ($c -eq $n) { Write-Host REPLACE-NO-MATCH; exit 1 }; Set-Content -Path $f -Value $n -NoNewline -Encoding ascii; Write-Host PATCH-OK"
+    powershell -Command "(Get-Content -Raw 'include\compat\msvc\stdatomic.h').Replace('#if defined(__clang__) && __has_include_next(<stdatomic.h>)', '#if 0') | Set-Content -Encoding ascii 'include\compat\msvc\stdatomic.h'"
+    findstr /C:"#if 0" include\compat\msvc\stdatomic.h
     if errorlevel 1 exit /b 1
 win32:
     SET "TARGET=x86"

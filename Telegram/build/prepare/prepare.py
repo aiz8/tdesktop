@@ -2005,6 +2005,9 @@ win_mac:
     git fetch --depth=1 origin """ + walletEngineRevision + """
     git checkout FETCH_HEAD
     git apply ../patches/wallet-engine.patch
+    powershell -Command "(Get-Content -Raw 'wallet-engine\\Cargo.toml').Replace('=1.0.229','=1.0.230') | Set-Content -Encoding ascii 'wallet-engine\\Cargo.toml'"
+    findstr /C:"=1.0.230" wallet-engine\\Cargo.toml
+    if errorlevel 1 exit /b 1
 """)
 
 tinyasrRevision = 'e034289132667fa8e87dd8d474a4dc59d447b2dc'

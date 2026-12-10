@@ -65,6 +65,10 @@ jobs:
             TBuild\cache_keys
           key: libs-${{ hashFiles('Telegram/build/prepare/prepare.py') }}
 
+      - name: Link Libraries into legacy location
+        shell: cmd
+        run: if not exist "%GITHUB_WORKSPACE%\..\Libraries" mklink /d "%GITHUB_WORKSPACE%\..\Libraries" "%userprofile%\TBuild\Libraries"
+
       - name: Configure (x64, no LTO)
         shell: cmd
         run: |

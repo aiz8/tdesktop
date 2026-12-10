@@ -69,6 +69,10 @@ jobs:
         shell: cmd
         run: if not exist "%GITHUB_WORKSPACE%\..\Libraries" mklink /d "%GITHUB_WORKSPACE%\..\Libraries" "%userprofile%\TBuild\Libraries"
 
+      - name: Link ThirdParty into legacy location
+        shell: cmd
+        run: if not exist "%GITHUB_WORKSPACE%\..\ThirdParty" mklink /d "%GITHUB_WORKSPACE%\..\ThirdParty" "%userprofile%\TBuild\ThirdParty"
+
       - name: Configure (x64, no LTO)
         shell: cmd
         run: |

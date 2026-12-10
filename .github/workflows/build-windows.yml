@@ -9,7 +9,26 @@ jobs:
   build:
     runs-on: windows-2022
     timeout-minutes: 360
+    env:
+      TBUILD_ROOT: ${{ github.workspace }}\TBuild
     steps:
+      - name: Prepare directories
+        shell: cmd
+        run: |
+          mkdir %userprofile%\TBuild\Libraries\win64
+          mklink /d %GITHUB_WORKSPACE%\TBuild %userprofile%\TBuild
+          echo TBUILD_ROOT=%GITHUB_WORKSPACE%\TBuild>>%GITHUB_ENV%
+
+      - name: Libraries cache (restore)
+        uses: actions/cache@v4
+        with:
+          path: |
+            TBuild\Libraries
+            TBuild\ThirdParty
+            TBuild\cache_keys
+          key: libs-${{ hashFiles('Telegram/build/prepare/prepare.py') }}
+          restore-keys: libs-
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -35,6 +54,16 @@ jobs:
           call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
           cd Telegram\build\prepare
           python prepare.py
+
+      - name: Libraries cache (save)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            TBuild\Libraries
+            TBuild\ThirdParty
+            TBuild\cache_keys
+          key: libs-${{ hashFiles('Telegram/build/prepare/prepare.py') }}
 
       - name: Configure (x64, no LTO)
         shell: cmd

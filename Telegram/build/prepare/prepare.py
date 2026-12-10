@@ -54,7 +54,7 @@ pathSep = ';' if win else ':'
 libsLoc = 'Libraries' if not win64 else (os.path.join('Libraries', 'win64'))
 keysLoc = 'cache_keys'
 
-rootDir = os.getcwd()
+rootDir = os.environ.get('TBUILD_ROOT') or os.getcwd()
 libsDir = os.path.realpath(os.path.join(rootDir, libsLoc))
 thirdPartyDir = os.path.realpath(os.path.join(rootDir, 'ThirdParty'))
 usedPrefix = os.path.realpath(os.path.join(libsDir, 'local'))

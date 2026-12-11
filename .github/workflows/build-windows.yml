@@ -84,7 +84,7 @@ jobs:
         shell: cmd
         run: |
           call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
-          cmake --build out --config Release --parallel
+          cmake --build out --config Release --parallel 2
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

@@ -73,6 +73,14 @@ jobs:
         shell: cmd
         run: if not exist "%GITHUB_WORKSPACE%\..\ThirdParty" mklink /d "%GITHUB_WORKSPACE%\..\ThirdParty" "%userprofile%\TBuild\ThirdParty"
 
+      - name: Expand pagefile (PCH needs large commit charge)
+        shell: powershell
+        run: |
+          Get-CimInstance Win32_ComputerSystem | Set-CimInstance -Property @{AutomaticManagedPagefile=$false}
+          $pf = Get-CimInstance Win32_PageFileSetting -ErrorAction SilentlyContinue
+          if (-not $pf) { $pf = New-CimInstance -ClassName Win32_PageFileSetting -Property @{Name='C:\pagefile.sys'} }
+          Set-CimInstance -InputObject $pf -Property @{InitialSize=16384; MaximumSize=49152}
+
       - name: Configure (x64, no LTO)
         shell: cmd
         run: |
@@ -84,7 +92,7 @@ jobs:
         shell: cmd
         run: |
           call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
-          cmake --build out --config Release --parallel 2
+          cmake --build out --config Release --parallel 1
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

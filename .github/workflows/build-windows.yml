@@ -74,12 +74,20 @@ jobs:
         run: if not exist "%GITHUB_WORKSPACE%\..\ThirdParty" mklink /d "%GITHUB_WORKSPACE%\..\ThirdParty" "%userprofile%\TBuild\ThirdParty"
 
       - name: Expand pagefile (PCH needs large commit charge)
+        continue-on-error: true
         shell: powershell
         run: |
-          Get-CimInstance Win32_ComputerSystem | Set-CimInstance -Property @{AutomaticManagedPagefile=$false}
-          $pf = Get-CimInstance Win32_PageFileSetting -ErrorAction SilentlyContinue
-          if (-not $pf) { $pf = New-CimInstance -ClassName Win32_PageFileSetting -Property @{Name='C:\pagefile.sys'} }
-          Set-CimInstance -InputObject $pf -Property @{InitialSize=16384; MaximumSize=49152}
+          $cs = Get-WmiObject Win32_ComputerSystem
+          $cs.AutomaticManagedPagefile = $false
+          $cs.Put() | Out-Null
+          $pf = Get-WmiObject Win32_PageFileSetting -ErrorAction SilentlyContinue
+          if (-not $pf) {
+            $pf = Set-WmiInstance -Class Win32_PageFileSetting -Arguments @{Name='C:\pagefile.sys'; InitialSize=16384; MaximumSize=49152}
+          } else {
+            $pf.InitialSize = 16384
+            $pf.MaximumSize = 49152
+            $pf.Put() | Out-Null
+          }
 
       - name: Configure (x64, no LTO)
         shell: cmd
